@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>انجمن رباتیک انرژی اتمی بندرعباس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-orange-500 selection:text-white">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="sticky top-0 z-50 glass border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#top" onclick="showPublicView()" class="flex items-center gap-3 group">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 p-0.5 shadow-lg shadow-orange-500/20 group-hover:scale-105 transition">
+            <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center relative overflow-hidden">
+              <svg viewBox="0 0 64 64" class="w-9 h-9 text-orange-500" fill="none" stroke="currentColor" stroke-width="2.5">
+                <ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(30 32 32)" class="opacity-60" />
+                <ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(-30 32 32)" class="opacity-60" />
+                <rect x="21" y="21" width="22" height="22" rx="6" class="fill-slate-900 stroke-orange-400" />
+                <circle cx="27" cy="30" r="2.5" class="fill-orange-500 stroke-none" />
+                <circle cx="37" cy="30" r="2.5" class="fill-orange-500 stroke-none" />
+                <path d="M27 37h10" stroke-linecap="round" />
+                <path d="M32 14v7M29 14h6" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <span class="block text-base sm:text-lg font-extrabold tracking-tight text-white">انجمن رباتیک انرژی اتمی</span>
+            <span class="block text-xs font-medium text-orange-400">واحد بندرعباس • نوآوری و هوش مصنوعی</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+          <a href="#about" onclick="showPublicView()" class="hover:text-orange-400 transition">درباره انجمن</a>
+          <a href="#competitions" onclick="showPublicView()" class="hover:text-orange-400 transition">مسابقات</a>
+          <a href="#winners" onclick="showPublicView()" class="hover:text-orange-400 transition flex items-center gap-1 text-amber-300">
+            <i data-lucide="trophy" class="w-4 h-4"></i> نفرات برتر
+          </a>
+          <a href="#announcements" onclick="showPublicView()" class="hover:text-orange-400 transition">اطلاعیه‌ها</a>
+          <a href="#guide" onclick="showPublicView()" class="hover:text-orange-400 transition">راهنما و قوانین</a>
+          <a href="#gallery" onclick="showPublicView()" class="hover:text-orange-400 transition">گالری</a>
+          <a href="#contact" onclick="showPublicView()" class="hover:text-orange-400 transition">تماس با ما</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="hidden sm:flex items-center gap-3">
+          <button onclick="openTrackingModal()" class="px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 text-slate-200 border border-slate-700 text-sm font-semibold flex items-center gap-2 transition">
+            <i data-lucide="search-check" class="w-4 h-4 text-orange-400"></i>
+            پیگیری پاسخ
+          </button>
+          <button id="admin-nav-btn" onclick="handleAdminNavClick()" class="px-4 py-2.5 rounded-xl bg-gradient-to-l from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white text-sm font-bold shadow-lg shadow-orange-500/25 flex items-center gap-2 transition">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span id="admin-nav-label">پنل مدیریت</span>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-slate-900 border-b border-slate-800 px-4 pt-3 pb-6 space-y-3">
+      <div class="grid grid-cols-2 gap-2 text-sm">
+        <a href="#about" onclick="toggleMobileMenu(); showPublicView()" class="p-2.5 rounded-lg bg-slate-800/60 text-slate-200">درباره انجمن</a>
+        <a href="#competitions" onclick="toggleMobileMenu(); showPublicView()" class="p-2.5 rounded-lg bg-slate-800/60 text-slate-200">مسابقات</a>
+        <a href="#winners" onclick="toggleMobileMenu(); showPublicView()" class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 font-bold">🏆 نفرات برتر</a>
+        <a href="#announcements" onclick="toggleMobileMenu(); showPublicView()" class="p-2.5 rounded-lg bg-slate-800/60 text-slate-200">اطلاعیه‌ها</a>
+        <a href="#guide" onclick="toggleMobileMenu(); showPublicView()" class="p-2.5 rounded-lg bg-slate-800/60 text-slate-200">راهنما و قوانین</a>
+        <a href="#gallery" onclick="toggleMobileMenu(); showPublicView()" class="p-2.5 rounded-lg bg-slate-800/60 text-slate-200">گالری</a>
+        <a href="#contact" onclick="toggleMobileMenu(); showPublicView()" class="p-2.5 rounded-lg bg-slate-800/60 text-slate-200 col-span-2">تماس با ما</a>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+        <button onclick="toggleMobileMenu(); openTrackingModal()" class="py-2.5 px-3 rounded-xl bg-slate-800 text-orange-400 border border-slate-700 text-sm font-bold flex items-center justify-center gap-1.5">
+          <i data-lucide="search-check" class="w-4 h-4"></i>
+          پیگیری پاسخ
+        </button>
+        <button onclick="toggleMobileMenu(); handleAdminNavClick()" class="py-2.5 px-3 rounded-xl bg-orange-500 text-white text-sm font-bold flex items-center justify-center gap-1.5">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          پنل مدیریت
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= PUBLIC PORTAL VIEW ================= -->
+  <main id="public-view">
+
+    <!-- HERO SECTION -->
+    <section id="top" class="relative overflow-hidden py-16 sm:py-24 border-b border-slate-800/70">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(249,115,22,0.16),_transparent_45%),radial-gradient(circle_at_bottom_left,_rgba(30,58,138,0.35),_transparent_55%)]"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-orange-500 animate-ping"></span>
+              سامانه رسمی مسابقات و رویدادهای دانش‌آموزی بندرعباس
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+              آینده را با <span class="text-transparent bg-clip-text bg-gradient-to-l from-orange-400 to-amber-500">رباتیک و هوش مصنوعی</span> بسازیم
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              به پایگاه رسمی <strong>انجمن رباتیک انرژی اتمی بندرعباس</strong> خوش آمدید. در چالش‌های علمی شرکت کنید، پروژه‌های خود را بدون نیاز به ثبت‌نام پیچیده ارسال نمایید و با کد پیگیری اختصاصی، نتیجه داوری را دریافت کنید.
+            </p>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#competitions" class="px-7 py-3.5 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-bold shadow-xl shadow-orange-500/25 flex items-center gap-2 transition">
+                <i data-lucide="cpu" class="w-5 h-5"></i>
+                مشاهده و شرکت در مسابقات
+              </a>
+              <button onclick="openTrackingModal()" class="px-7 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-700 font-bold flex items-center gap-2 transition">
+                <i data-lucide="key-round" class="w-5 h-5 text-orange-400"></i>
+                پیگیری وضعیت با کد اختصاصی
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Interactive Card -->
+          <div class="lg:col-span-5">
+            <div class="glass rounded-3xl p-6 sm:p-8 border border-slate-700/70 shadow-2xl relative float-anim">
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-orange-400 bg-orange-500/10 px-3 py-1 rounded-lg">آمار زنده سامانه</span>
+                <span class="text-xs text-slate-400 flex items-center gap-1">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  پایگاه داده فعال
+                </span>
+              </div>
+              <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
+                  <div id="hero-active-count" class="text-2xl sm:text-3xl font-black text-white">0</div>
+                  <div class="text-xs text-slate-400 mt-1">مسابقه در حال برگزاری</div>
+                </div>
+                <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
+                  <div id="hero-submissions-count" class="text-2xl sm:text-3xl font-black text-orange-400">0</div>
+                  <div class="text-xs text-slate-400 mt-1">پروژه و پاسخ ثبت‌شده</div>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-gradient-to-l from-blue-950 to-slate-900 border border-blue-800/40 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="trophy" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">تالار افتخارات و نفرات برتر</h3>
+                  <p class="text-xs text-slate-300 mt-1 leading-relaxed">اسامی برگزیدگان هر مسابقه پس از پایان داوری در بخش نفرات برتر منتشر می‌شود.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & ACTIVITIES SECTION -->
+    <section id="about" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-orange-400 font-bold text-sm">معرفی و مأموریت ما</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-2">انجمن رباتیک انرژی اتمی بندرعباس</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
+          بستری پویا برای شکوفایی استعدادهای دانش‌آموزی هرمزگان در حوزه‌های طراحی مکانیزم‌های رباتیک، الکترونیک، برنامه‌نویسی و هوش مصنوعی.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass p-6 rounded-2xl border border-slate-800 hover:border-orange-500/50 transition">
+          <div class="w-12 h-12 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center mb-4">
+            <i data-lucide="bot" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-white text-lg mb-2">طراحی و ساخت ربات</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">آموزش عملی مکانیک، سنسورها، بردهای میکروکنترلر و ساخت ربات‌های مسیریاب، جنگجو و امدادگر.</p>
+        </div>
+        <div class="glass p-6 rounded-2xl border border-slate-800 hover:border-orange-500/50 transition">
+          <div class="w-12 h-12 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-4">
+            <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-white text-lg mb-2">هوش مصنوعی و کدنویسی</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">برگزاری کارگاه‌های پایتون، بینایی ماشین و الگوریتم‌های هوشمند ویژه دانش‌آموزان علاقه‌مند.</p>
+        </div>
+        <div class="glass p-6 rounded-2xl border border-slate-800 hover:border-orange-500/50 transition">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-4">
+            <i data-lucide="trophy" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-white text-lg mb-2">لیگ‌ها و چالش‌های علمی</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">برگزاری مسابقات منظم استانی و مدرسه‌ای با داوری تخصصی و بازخورد فردی به هر شرکت‌کننده.</p>
+        </div>
+        <div class="glass p-6 rounded-2xl border border-slate-800 hover:border-orange-500/50 transition">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4">
+            <i data-lucide="users" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-white text-lg mb-2">کار تیمی و پژوهش</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">هدایت تیم‌های دانش‌آموزی برای حضور در جشنواره‌های ملی خوارزمی و المپیادهای رباتیک.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETITIONS SECTION -->
+    <section id="competitions" class="py-16 bg-slate-900/50 border-y border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-orange-400 font-bold text-sm">رقابت و نوآوری</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">مسابقات انجمن رباتیک</h2>
+          </div>
+
+          <!-- Search & Filter -->
+          <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+            <div class="relative flex-1 sm:w-64">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-3.5"></i>
+              <input type="text" id="comp-search" oninput="renderPublicCompetitions()" placeholder="جست‌وجوی عنوان مسابقه..." class="w-full bg-slate-950 border border-slate-700 rounded-xl pr-10 pl-4 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500" />
+            </div>
+            <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+              <button onclick="setCompFilter('all')" id="filter-all" class="comp-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white transition">همه</button>
+              <button onclick="setCompFilter('active')" id="filter-active" class="comp-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">فعال</button>
+              <button onclick="setCompFilter('ended')" id="filter-ended" class="comp-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">گذشته</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Competitions -->
+        <div id="active-comps-wrapper" class="mb-14">
+          <h3 class="text-lg font-bold text-white mb-5 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            مسابقات فعال و در حال پذیرش اثر
+          </h3>
+          <div id="active-competitions-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <!-- Past Competitions -->
+        <div id="past-comps-wrapper">
+          <h3 class="text-lg font-bold text-slate-300 mb-5 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+            مسابقات پایان‌یافته و آرشیو
+          </h3>
+          <div id="past-competitions-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TOP WINNERS / HALL OF FAME SECTION ================= -->
+    <section id="winners" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-amber-400 font-bold text-sm flex items-center gap-1.5">
+            <i data-lucide="award" class="w-4 h-4"></i>
+            تالار افتخارات انجمن
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">افراد برتر و برگزیدگان مسابقات</h2>
+          <p class="text-slate-400 text-sm mt-2">اسامی دانش‌آموزان برگزیده در هر دوره از مسابقات رباتیک و هوش مصنوعی انرژی اتمی بندرعباس</p>
+        </div>
+        <div>
+          <select id="public-winner-comp-filter" onchange="renderPublicWinners()" class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:border-amber-500 outline-none">
+            <option value="all">نمایش برگزیدگان همه مسابقات</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="public-winners-container" class="space-y-8">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS & GUIDE SECTION -->
+    <section id="announcements" class="py-16 bg-slate-900/40 border-y border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10">
+        <!-- Announcements -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-orange-400 font-bold text-sm">اخبار و رویدادها</span>
+              <h2 class="text-2xl font-black text-white mt-1">آخرین اطلاعیه‌های انجمن</h2>
+            </div>
+            <i data-lucide="megaphone" class="w-7 h-7 text-orange-500"></i>
+          </div>
+          <div id="public-announcements-list" class="space-y-4"></div>
+        </div>
+
+        <!-- Guide & FAQ -->
+        <div id="guide" class="lg:col-span-6 space-y-5">
+          <div>
+            <span class="text-orange-400 font-bold text-sm">آموزش گام‌به‌گام</span>
+            <h2 class="text-2xl font-black text-white mt-1">راهنمای شرکت در مسابقات و قوانین</h2>
+          </div>
+
+          <div class="glass rounded-2xl p-6 border border-slate-800 space-y-4">
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-orange-500 text-white font-bold text-sm flex items-center justify-center shrink-0">۱</span>
+              <div>
+                <h4 class="font-bold text-white text-sm">انتخاب مسابقه فعال</h4>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">از بخش مسابقات، چالش مورد نظر را انتخاب کرده و فایل راهنمای مسابقه را مطالعه کنید.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-orange-500 text-white font-bold text-sm flex items-center justify-center shrink-0">۲</span>
+              <div>
+                <h4 class="font-bold text-white text-sm">تکمیل فرم و بارگذاری فایل (تا ۳۰۰ مگابایت)</h4>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">نام، نام خانوادگی، کلاس و نام مدرسه را دقیق وارد کنید. در صورت نیاز فایل مستندات یا ویدیو را تا حجم ۳۰۰ مگابایت پیوست نمایید.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-orange-500 text-white font-bold text-sm flex items-center justify-center shrink-0">۳</span>
+              <div>
+                <h4 class="font-bold text-white text-sm">دریافت کد پیگیری اختصاصی</h4>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">پس از ثبت موفق، یک کد پیگیری منحصربه‌فرد نمایش داده می‌شود. این کد را یادداشت کنید تا پاسخ مدیر و وضعیت داوری را ببینید.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Accordion -->
+          <div class="space-y-2.5">
+            <details class="glass rounded-xl border border-slate-800 p-4 group">
+              <summary class="font-bold text-sm text-white cursor-pointer flex items-center justify-between">
+                آیا برای شرکت در مسابقه نیاز به ساخت حساب کاربری است؟
+                <i data-lucide="chevron-down" class="w-4 h-4 text-orange-400"></i>
+              </summary>
+              <p class="text-xs text-slate-400 mt-2.5 leading-relaxed">خیر؛ دانش‌آموزان بدون نیاز به ثبت‌نام می‌توانند مستقیماً در مسابقه شرکت کرده و با کد پیگیری نتیجه را مشاهده کنند.</p>
+            </details>
+            <details class="glass rounded-xl border border-slate-800 p-4 group">
+              <summary class="font-bold text-sm text-white cursor-pointer flex items-center justify-between">
+                چه فرمت‌هایی برای فایل ضمیمه مجاز است؟
+                <i data-lucide="chevron-down" class="w-4 h-4 text-orange-400"></i>
+              </summary>
+              <p class="text-xs text-slate-400 mt-2.5 leading-relaxed">فایل‌های فشرده (ZIP, RAR)، مستندات (PDF, DOCX)، تصاویر (JPG, PNG)، کدهای برنامه‌نویسی و ویدیو (MP4) تا سقف ۳۰۰ مگابایت مجاز هستند.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-orange-400 font-bold text-sm">قاب ماندگار</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">گالری تصاویر فعالیت‌ها و دستاوردها</h2>
+      </div>
+      <div id="public-gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-16 bg-slate-900/50 border-t border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass rounded-3xl p-8 sm:p-10 border border-slate-800 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="text-orange-400 font-bold text-sm">ارتباط مستقیم</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">تماس با انجمن رباتیک انرژی اتمی بندرعباس</h2>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              برای دریافت راهنمایی درباره نحوه شرکت در مسابقات، هماهنگی تیم‌های دانش‌آموزی و پیشنهادهای علمی با دبیرخانه انجمن در ارتباط باشید.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-4 pt-2 text-sm">
+              <div class="flex items-center gap-3 text-slate-200 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800">
+                <i data-lucide="map-pin" class="w-5 h-5 text-orange-400 shrink-0"></i>
+                <span>هرمزگان، بندرعباس، مجتمع آموزشی انرژی اتمی</span>
+              </div>
+              <div class="flex items-center gap-3 text-slate-200 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800">
+                <i data-lucide="clock" class="w-5 h-5 text-orange-400 shrink-0"></i>
+                <span>شنبه تا چهارشنبه • ساعت ۸:۰۰ الی ۱۴:۳۰</span>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-slate-950/80 p-6 rounded-2xl border border-slate-800 space-y-4">
+            <h3 class="font-bold text-white text-base">پیگیری سریع پاسخ ثبت‌شده</h3>
+            <p class="text-xs text-slate-400">کد پیگیری ۱۰ رقمی خود را وارد کنید تا وضعیت بررسی و پیام داور را ببینید:</p>
+            <div class="flex gap-2">
+              <input type="text" id="quick-track-input" placeholder="مثال: AER-4829-X1" dir="ltr" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-center font-mono text-orange-400 uppercase focus:outline-none focus:border-orange-500" />
+              <button onclick="quickTrackSubmit()" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm transition">بررسی</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= ADMIN PANEL VIEW ================= -->
+  <section id="admin-view" class="hidden min-h-[calc(100vh-5rem)] bg-slate-950">
+    <!-- Admin Login Screen -->
+    <div id="admin-login-screen" class="max-w-md mx-auto py-16 px-4">
+      <div class="glass rounded-3xl p-8 border border-slate-800 shadow-2xl space-y-6">
+        <div class="text-center space-y-2">
+          <div class="w-16 h-16 rounded-2xl bg-orange-500/15 text-orange-400 flex items-center justify-center mx-auto mb-3 border border-orange-500/30">
+            <i data-lucide="lock" class="w-8 h-8"></i>
+          </div>
+          <h2 class="text-2xl font-black text-white">ورود امن به پنل مدیریت</h2>
+          <p class="text-xs text-slate-400">انجمن رباتیک انرژی اتمی بندرعباس</p>
+        </div>
+
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">نام کاربری</label>
+            <input type="text" id="login-username" required autocomplete="username" placeholder="admin" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-orange-500 focus:outline-none" dir="ltr" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">رمز عبور</label>
+            <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-orange-500 focus:outline-none" dir="ltr" />
+          </div>
+          <div id="login-error-box" class="hidden p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs"></div>
+          <button type="submit" id="login-submit-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-bold text-sm shadow-lg shadow-orange-500/20 transition">
+            ورود به داشبورد مدیریت
+          </button>
+        </form>
+
+        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-400 space-y-1">
+          <div class="font-bold text-slate-300">اطلاعات ورود مدیر اصلی:</div>
+          <div>نام کاربری: <code class="text-orange-400 font-mono">admin</code> | رمز عبور: <code class="text-orange-400 font-mono">139224</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Dashboard Screen -->
+    <div id="admin-dashboard-screen" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- Top Admin Bar -->
+      <div class="glass rounded-2xl p-4 sm:p-5 border border-slate-800 flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center font-black">
+            <i data-lucide="shield" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 id="admin-display-name" class="font-bold text-white text-base">مدیر سیستم</h2>
+              <span id="admin-role-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-400 font-bold">مدیر اصلی</span>
+            </div>
+            <p class="text-xs text-slate-400">پنل یکپارچه مدیریت مسابقات، برگزیدگان و پاسخ‌های دانش‌آموزان</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button onclick="showPublicView()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            مشاهده سایت
+          </button>
+          <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            خروج امن
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="flex overflow-x-auto gap-2 pb-3 mb-6 border-b border-slate-800">
+        <button onclick="switchAdminTab('stats')" data-tab="stats" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-orange-500 text-white whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> داشبورد آماری
+        </button>
+        <button onclick="switchAdminTab('competitions')" data-tab="competitions" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:text-white whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="trophy" class="w-4 h-4"></i> مدیریت مسابقات
+        </button>
+        <button onclick="switchAdminTab('winners')" data-tab="winners" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-amber-300 hover:text-white whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="award" class="w-4 h-4"></i> مدیریت افراد برتر
+        </button>
+        <button onclick="switchAdminTab('submissions')" data-tab="submissions" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:text-white whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="inbox" class="w-4 h-4"></i> پاسخ‌ها و داوری
+        </button>
+        <button onclick="switchAdminTab('content')" data-tab="content" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:text-white whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="newspaper" class="w-4 h-4"></i> اطلاعیه‌ها و گالری
+        </button>
+        <button onclick="switchAdminTab('security')" data-tab="security" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:text-white whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="key" class="w-4 h-4"></i> مدیران و امنیت
+        </button>
+      </div>
+
+      <!-- TAB 1: STATS & AUDIT LOGS -->
+      <div id="admin-tab-stats" class="admin-tab-panel space-y-6">
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="glass p-5 rounded-2xl border border-slate-800">
+            <div class="text-xs text-slate-400">کل مسابقات</div>
+            <div id="stat-total-comps" class="text-3xl font-black text-white mt-2">0</div>
+          </div>
+          <div class="glass p-5 rounded-2xl border border-slate-800">
+            <div class="text-xs text-slate-400">تعداد شرکت‌کنندگان</div>
+            <div id="stat-total-participants" class="text-3xl font-black text-blue-400 mt-2">0</div>
+          </div>
+          <div class="glass p-5 rounded-2xl border border-slate-800">
+            <div class="text-xs text-slate-400">پاسخ‌های ثبت‌شده</div>
+            <div id="stat-total-subs" class="text-3xl font-black text-orange-400 mt-2">0</div>
+          </div>
+          <div class="glass p-5 rounded-2xl border border-slate-800">
+            <div class="text-xs text-slate-400">بررسی‌نشده (جدید)</div>
+            <div id="stat-pending-subs" class="text-3xl font-black text-amber-400 mt-2">0</div>
+          </div>
+          <div class="glass p-5 rounded-2xl border border-slate-800">
+            <div class="text-xs text-slate-400">افراد برتر ثبت‌شده</div>
+            <div id="stat-total-winners" class="text-3xl font-black text-emerald-400 mt-2">0</div>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-6 border border-slate-800">
+          <h3 class="font-bold text-white text-base mb-4 flex items-center gap-2">
+            <i data-lucide="history" class="w-5 h-5 text-orange-400"></i>
+            گزارش فعالیت‌ها و امنیت سیستم (Audit Logs)
+          </h3>
+          <div id="audit-logs-list" class="space-y-2 max-h-80 overflow-y-auto text-xs"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MANAGE COMPETITIONS -->
+      <div id="admin-tab-competitions" class="admin-tab-panel hidden space-y-6">
+        <div class="flex justify-between items-center">
+          <h3 class="font-bold text-white text-lg">فهرست مسابقات</h3>
+          <button id="btn-new-comp" onclick="openCompEditorModal()" class="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            ایجاد مسابقه جدید
+          </button>
+        </div>
+        <div id="admin-competitions-list" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- TAB 3: MANAGE TOP WINNERS (NEW FEATURE) -->
+      <div id="admin-tab-winners" class="admin-tab-panel hidden space-y-6">
+        <div class="grid lg:grid-cols-12 gap-6">
+          <!-- Add Winner Form -->
+          <div class="lg:col-span-5 glass rounded-2xl p-6 border border-slate-800 space-y-4 h-fit">
+            <h3 class="font-bold text-white text-base flex items-center gap-2">
+              <i data-lucide="award" class="w-5 h-5 text-amber-400"></i>
+              ثبت فرد برتر در مسابقه
+            </h3>
+            <form onsubmit="handleAddWinner(event)" class="space-y-3 text-xs">
+              <div>
+                <label class="block text-slate-300 font-bold mb-1">انتخاب مسابقه *</label>
+                <select id="winner-comp-id" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white"></select>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-slate-300 font-bold mb-1">رتبه / مقام *</label>
+                  <select id="winner-rank" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white">
+                    <option value="1">🥇 رتبه اول</option>
+                    <option value="2">🥈 رتبه دوم</option>
+                    <option value="3">🥉 رتبه سوم</option>
+                    <option value="4">🏅 شایسته تقدیر</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-slate-300 font-bold mb-1">امتیاز (اختیاری)</label>
+                  <input type="text" id="winner-score" placeholder="مثال: ۹۸ از ۱۰۰" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-slate-300 font-bold mb-1">نام و نام خانوادگی دانش‌آموز *</label>
+                <input type="text" id="winner-fullname" required placeholder="مثال: امیرعلی رضایی" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-slate-300 font-bold mb-1">کلاس / پایه *</label>
+                  <input type="text" id="winner-grade" required placeholder="مثال: هشتم - ۸۰۱" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white" />
+                </div>
+                <div>
+                  <label class="block text-slate-300 font-bold mb-1">نام مدرسه *</label>
+                  <input type="text" id="winner-school" required placeholder="مثال: انرژی اتمی بندرعباس" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-slate-300 font-bold mb-1">عنوان طرح یا توضیح افتخار (اختیاری)</label>
+                <input type="text" id="winner-project" placeholder="مثال: ربات مسیریاب هوشمند با پردازش تصویر" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black transition">
+                افزودن به لیست افراد برتر
+              </button>
+            </form>
+          </div>
+
+          <!-- List of Winners -->
+          <div class="lg:col-span-7 glass rounded-2xl p-6 border border-slate-800 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-white text-base">لیست برگزیدگان ثبت‌شده</h3>
+              <select id="admin-winner-filter" onchange="renderAdminWinners()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white">
+                <option value="all">همه مسابقات</option>
+              </select>
+            </div>
+            <div id="admin-winners-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: SUBMISSIONS & ADMIN REPLIES -->
+      <div id="admin-tab-submissions" class="admin-tab-panel hidden space-y-5">
+        <div class="glass p-4 rounded-2xl border border-slate-800 flex flex-col md:flex-row gap-3">
+          <input type="text" id="sub-search-input" oninput="renderAdminSubmissions()" placeholder="جست‌وجو نام، مدرسه یا کد پیگیری..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white" />
+          <select id="sub-comp-filter" onchange="renderAdminSubmissions()" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white">
+            <option value="all">همه مسابقات</option>
+          </select>
+          <select id="sub-status-filter" onchange="renderAdminSubmissions()" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white">
+            <option value="all">همه وضعیت‌ها</option>
+            <option value="جدید">جدید</option>
+            <option value="در حال بررسی">در حال بررسی</option>
+            <option value="تأیید شده">تأیید شده</option>
+            <option value="رد شده">رد شده</option>
+          </select>
+        </div>
+
+        <div id="admin-submissions-list" class="space-y-4"></div>
+      </div>
+
+      <!-- TAB 5: ANNOUNCEMENTS & GALLERY -->
+      <div id="admin-tab-content" class="admin-tab-panel hidden grid lg:grid-cols-2 gap-6">
+        <!-- Manage Announcements -->
+        <div class="glass rounded-2xl p-6 border border-slate-800 space-y-4">
+          <h3 class="font-bold text-white text-base">مدیریت اطلاعیه‌ها</h3>
+          <form onsubmit="handleAddAnnouncement(event)" class="space-y-3">
+            <input type="text" id="ann-title" required placeholder="عنوان اطلاعیه" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white" />
+            <textarea id="ann-body" required rows="3" placeholder="متن کامل اطلاعیه..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white"></textarea>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-bold">انتشار اطلاعیه</button>
+          </form>
+          <div id="admin-announcements-list" class="space-y-2.5 pt-3 border-t border-slate-800"></div>
+        </div>
+
+        <!-- Manage Gallery -->
+        <div class="glass rounded-2xl p-6 border border-slate-800 space-y-4">
+          <h3 class="font-bold text-white text-base">مدیریت گالری تصاویر</h3>
+          <form onsubmit="handleAddGalleryItem(event)" class="space-y-3">
+            <input type="text" id="gal-title" required placeholder="عنوان تصویر" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white" />
+            <input type="url" id="gal-url" required placeholder="لینک تصویر (https://...)" dir="ltr" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-bold">افزودن به گالری</button>
+          </form>
+          <div id="admin-gallery-list" class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-800"></div>
+        </div>
+      </div>
+
+      <!-- TAB 6: ADMINS & SECURITY -->
+      <div id="admin-tab-security" class="admin-tab-panel hidden grid lg:grid-cols-2 gap-6">
+        <!-- Change Password -->
+        <div class="glass rounded-2xl p-6 border border-slate-800 space-y-4">
+          <h3 class="font-bold text-white text-base">تغییر رمز عبور حساب فعلی</h3>
+          <form onsubmit="handleChangePassword(event)" class="space-y-3">
+            <input type="password" id="old-pass" required placeholder="رمز عبور فعلی" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white" dir="ltr" />
+            <input type="password" id="new-pass" required minlength="6" placeholder="رمز عبور جدید (حداقل ۶ کاراکتر)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white" dir="ltr" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-orange-500 text-white text-xs font-bold">به‌روزرسانی رمز عبور</button>
+          </form>
+        </div>
+
+        <!-- Manage Admins (Super Admin Only) -->
+        <div id="super-admin-users-box" class="glass rounded-2xl p-6 border border-slate-800 space-y-4">
+          <h3 class="font-bold text-white text-base">مدیریت سطح دسترسی مدیران</h3>
+          <form onsubmit="handleCreateAdminUser(event)" class="grid sm:grid-cols-2 gap-2.5">
+            <input type="text" id="new-admin-name" required placeholder="نام نمایشی" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+            <input type="text" id="new-admin-user" required placeholder="نام کاربری انگلیسی" dir="ltr" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+            <input type="password" id="new-admin-pass" required minlength="6" placeholder="رمز عبور" dir="ltr" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+            <select id="new-admin-role" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="competition_manager">مدیر مسابقات</option>
+              <option value="reviewer">ناظر (فقط بررسی)</option>
+              <option value="super_admin">مدیر اصلی</option>
+            </select>
+            <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">افزودن مدیر جدید</button>
+          </form>
+          <div id="admins-list" class="space-y-2 pt-2 border-t border-slate-800 text-xs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- 1. Competition Details & Participation Modal -->
+  <div id="participate-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass rounded-3xl max-w-2xl w-full border border-slate-700 shadow-2xl overflow-hidden my-8">
+      <div class="p-6 border-b border-slate-800 flex items-center justify-between bg-slate-900/70">
+        <div>
+          <span id="modal-comp-status" class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">فعال</span>
+          <h3 id="modal-comp-title" class="text-xl font-black text-white mt-1">عنوان مسابقه</h3>
+        </div>
+        <button onclick="closeParticipateModal()" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
+        <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800 space-y-3">
+          <p id="modal-comp-desc" class="text-sm text-slate-300 leading-relaxed whitespace-pre-line"></p>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800 text-xs text-slate-400">
+            <span id="modal-comp-dates"></span>
+            <a id="modal-comp-attachment" href="#" target="_blank" class="hidden text-orange-400 hover:underline font-bold flex items-center gap-1">
+              <i data-lucide="paperclip" class="w-3.5 h-3.5"></i> دریافت فایل راهنمای مسابقه
+            </a>
+          </div>
+        </div>
+
+        <!-- Participation Form -->
+        <form id="participation-form" onsubmit="handleParticipationSubmit(event)" class="space-y-4">
+          <h4 class="font-bold text-white text-base border-r-4 border-orange-500 pr-3">فرم ارسال پاسخ و شرکت در مسابقه</h4>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">نام <span class="text-rose-500">*</span></label>
+              <input type="text" id="part-first-name" required placeholder="مثال: علی" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:border-orange-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">نام خانوادگی <span class="text-rose-500">*</span></label>
+              <input type="text" id="part-last-name" required placeholder="مثال: محمدی" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:border-orange-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">کلاس / پایه تحصیلی <span class="text-rose-500">*</span></label>
+              <input type="text" id="part-class" required placeholder="مثال: نهم - ۹۰۱" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:border-orange-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">نام مدرسه <span class="text-rose-500">*</span></label>
+              <input type="text" id="part-school" required placeholder="مثال: دبیرستان انرژی اتمی بندرعباس" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:border-orange-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">توضیحات پاسخ یا لینک پروژه (اختیاری)</label>
+            <textarea id="part-notes" rows="3" placeholder="توضیحات فنی، الگوریتم یا پاسخ خود را اینجا بنویسید..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:border-orange-500 focus:outline-none"></textarea>
+          </div>
+
+          <!-- File Upload up to 300MB -->
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-slate-300">فایل ضمیمه (اختیاری • حداکثر ۳۰۰ مگابایت)</label>
+            <div id="file-drop-zone" class="border-2 border-dashed border-slate-700 hover:border-orange-500 rounded-2xl p-4 text-center cursor-pointer transition bg-slate-900/50" onclick="document.getElementById('part-file').click()">
+              <input type="file" id="part-file" class="hidden" onchange="handleFileSelection(this)" />
+              <i data-lucide="upload-cloud" class="w-8 h-8 text-orange-400 mx-auto mb-1"></i>
+              <p class="text-xs text-slate-300 font-medium">برای انتخاب فایل کلیک کنید (ZIP, PDF, MP4, PY, INO, JPG)</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">پشتیبانی از آپلود قطعه‌ای تا سقف 300MB</p>
+            </div>
+
+            <div id="selected-file-box" class="hidden flex items-center justify-between bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs">
+              <div class="flex items-center gap-2 truncate">
+                <i data-lucide="file-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                <span id="selected-file-name" class="text-white font-medium truncate"></span>
+                <span id="selected-file-size" class="text-slate-400 shrink-0"></span>
+              </div>
+              <button type="button" onclick="removeSelectedFile()" class="text-rose-400 hover:text-rose-300 font-bold px-2">حذف</button>
+            </div>
+
+            <div id="upload-progress-wrapper" class="hidden space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="text-orange-400 font-bold">در حال آپلود امن فایل...</span>
+                <span id="upload-progress-percent" class="text-white font-mono">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                <div id="upload-progress-bar" class="h-full bg-gradient-to-l from-orange-500 to-amber-400 transition-all duration-150" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" id="part-submit-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-bold text-sm shadow-lg shadow-orange-500/25 transition">
+            ثبت نهایی پاسخ و دریافت کد پیگیری
+          </button>
+        </form>
+
+        <!-- Success Tracking Box -->
+        <div id="participation-success-box" class="hidden bg-emerald-950/40 border border-emerald-500/40 rounded-2xl p-6 text-center space-y-4">
+          <div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
+            <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+          </div>
+          <h4 class="text-lg font-black text-white">پاسخ شما با موفقیت در سامانه ثبت شد!</h4>
+          <p class="text-xs text-slate-300">کد پیگیری اختصاصی زیر را ذخیره کنید. برای مشاهده وضعیت داوری و پاسخ مدیر به این کد نیاز دارید:</p>
+          <div class="flex items-center justify-center gap-2">
+            <code id="generated-tracking-code" class="px-5 py-3 rounded-xl bg-slate-950 border border-orange-500/50 text-orange-400 font-mono text-xl font-black tracking-wider">AER-0000-XX</code>
+            <button onclick="copyTrackingCode()" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white" title="کپی کد">
+              <i data-lucide="copy" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <button onclick="closeParticipateModal()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">متوجه شدم</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Tracking Modal -->
+  <div id="tracking-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass rounded-3xl max-w-lg w-full border border-slate-700 shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="font-black text-white text-lg flex items-center gap-2">
+          <i data-lucide="search-check" class="w-5 h-5 text-orange-400"></i>
+          پیگیری وضعیت پاسخ و پیام مدیر
+        </h3>
+        <button onclick="closeTrackingModal()" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-5">
+        <div class="flex gap-2">
+          <input type="text" id="modal-track-input" placeholder="کد پیگیری (مثال: AER-7391-K9)" dir="ltr" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-center font-mono text-orange-400 uppercase focus:border-orange-500 focus:outline-none" />
+          <button onclick="lookupTrackingCode()" class="px-5 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm">جست‌وجو</button>
+        </div>
+        <div id="tracking-result-area" class="hidden space-y-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Admin Create/Edit Competition Modal -->
+  <div id="comp-editor-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass rounded-3xl max-w-xl w-full border border-slate-700 shadow-2xl overflow-hidden my-8">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <h3 id="comp-editor-heading" class="font-black text-white text-lg">ایجاد مسابقه جدید</h3>
+        <button onclick="closeCompEditorModal()" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="handleSaveCompetition(event)" class="p-6 space-y-4 text-xs">
+        <input type="hidden" id="edit-comp-id" />
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">عنوان مسابقه *</label>
+          <input type="text" id="edit-comp-title" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">لینک تصویر / پوستر مسابقه</label>
+          <input type="url" id="edit-comp-image" placeholder="https://..." dir="ltr" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">توضیحات کامل مسابقه *</label>
+          <textarea id="edit-comp-desc" required rows="4" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">تاریخ شروع *</label>
+            <input type="text" id="edit-comp-start" required placeholder="۱۴۰۵/۰۹/۱۰" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">مهلت پایان *</label>
+            <input type="text" id="edit-comp-end" required placeholder="۱۴۰۵/۰۹/۳۰" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">لینک فایل ضمیمه راهنما</label>
+            <input type="url" id="edit-comp-file" placeholder="https://..." dir="ltr" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">وضعیت مسابقه</label>
+            <select id="edit-comp-status" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white">
+              <option value="active">فعال</option>
+              <option value="inactive">غیرفعال (پیش‌نویس)</option>
+              <option value="ended">پایان‌یافته</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm">ذخیره مسابقه</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Admin Reply to Submission Modal -->
+  <div id="reply-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass rounded-3xl max-w-xl w-full border border-slate-700 shadow-2xl overflow-hidden my-8">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="font-black text-white text-base">بررسی و پاسخ اختصاصی مدیر به شرکت‌کننده</h3>
+        <button onclick="closeReplyModal()" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4 text-xs">
+        <input type="hidden" id="reply-sub-id" />
+        <div id="reply-student-summary" class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 space-y-1.5"></div>
+
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">تغییر وضعیت داوری</label>
+          <select id="reply-status-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white">
+            <option value="جدید">جدید</option>
+            <option value="در حال بررسی">در حال بررسی</option>
+            <option value="تأیید شده">تأیید شده</option>
+            <option value="رد شده">رد شده</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">متن پاسخ مدیر (قابل مشاهده با کد پیگیری دانش‌آموز)</label>
+          <textarea id="reply-message-text" rows="3" placeholder="نظر داوری، نمره یا پیام راهنما را بنویسید..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white"></textarea>
+        </div>
+
+        <button onclick="submitAdminReply()" class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm">ثبت وضعیت و ارسال پاسخ</button>
+
+        <div class="pt-3 border-t border-slate-800">
+          <h4 class="font-bold text-slate-300 mb-2">سابقه پاسخ‌های ثبت‌شده مدیران:</h4>
+          <div id="reply-history-list" class="space-y-2 max-h-40 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-slate-950 border-t border-slate-800/90 py-10 text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-3 h-3 rounded-full bg-orange-500"></span>
+        <span class="font-bold text-slate-200">انجمن رباتیک انرژی اتمی بندرعباس</span>
+      </div>
+      <div>تمامی حقوق مادی و معنوی این سامانه محفوظ است • طراحی و پیاده‌سازی اختصاصی</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

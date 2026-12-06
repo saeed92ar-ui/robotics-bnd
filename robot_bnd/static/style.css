@@ -28,7 +28,6 @@ body {
   animation: floatSlow 5s ease-in-out infinite;
 }
 
-/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
